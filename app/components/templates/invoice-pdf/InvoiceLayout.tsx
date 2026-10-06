@@ -28,6 +28,11 @@ export default function InvoiceLayout({ data, children }: InvoiceLayoutProps) {
                 href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
                 rel="stylesheet"
             ></link>
+            {/* Fallback font for symbols Outfit lacks (e.g. ₹) on servers with no system fonts */}
+            <link
+                href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap"
+                rel="stylesheet"
+            ></link>
             {details.signature?.fontFamily && (
                 <>
                     <link href={fontHref} rel="stylesheet" />
@@ -39,7 +44,7 @@ export default function InvoiceLayout({ data, children }: InvoiceLayoutProps) {
     return (
         <>
             {head}
-            <section style={{ fontFamily: "Outfit, sans-serif" }}>
+            <section style={{ fontFamily: "Outfit, 'Noto Sans', sans-serif" }}>
                 <div className="flex flex-col p-4 sm:p-10 bg-white rounded-xl min-h-[60rem]">
                     {children}
                 </div>

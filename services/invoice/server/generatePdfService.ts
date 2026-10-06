@@ -33,7 +33,9 @@ export async function generatePdfService(req: NextRequest) {
             InvoiceTemplate(body)
         );
 
-		if (ENV === "production") {
+		// @sparticuz/chromium only ships a Linux binary (for serverless hosts).
+		// On Windows/macOS use the full puppeteer Chrome, even in production.
+		if (ENV === "production" && process.platform === "linux") {
 			const puppeteer = (await import("puppeteer-core")).default;
 			browser = await puppeteer.launch({
 				args: [...chromium.args, "--disable-dev-shm-usage", "--ignore-certificate-errors"],
